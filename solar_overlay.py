@@ -25,7 +25,7 @@ pfss_context_maps(sT, mission='SDO', instrument=None, wave=None, *, basedir='./'
     Saves a full-Sun and an AR PFSS map at time sT in basedir (PFSS_fullSun_*.png,
     PFSS_AR<NOAA>_*.png), on an AIA/HMI/EUVI image nearest sT or, with
     instrument=None, on a blank disk with a Stonyhurst grid. The AR map needs
-    Moving_structure_frames (noaa_region, pfss_projection) on the Python path.
+    Dynamic_structure_tracking (noaa_region, pfss_projection) on the Python path.
 
  overlay(datasets, sT, eT, dT, diffs=None, diff_types=None, outdir='./',
          alpha=0.6, cache_dir='./solar_data', npix=1024, dpi=150, figsize=7.0,
@@ -500,7 +500,7 @@ def pfss_context_maps(sT, mission='SDO', instrument=None, wave=None, *, basedir=
     With NOAA_number the full-Sun map also shows the AR lines (closed AR_closedB_col,
     open AR_openB_col) over the global ones. AR_loop_reach_deg: closed AR loops need both
     ends within this distance (deg) of the AR centre (default 50; None: no limit). AR map: AR-rooted lines from the shared cache
-    (pfss_projection.ar_rooted_lines; needs Moving_structure_frames on the
+    (pfss_projection.ar_rooted_lines; needs Dynamic_structure_tracking on the
     Python path), framed on the NOAA SRS position rotated to sT.
     Relative paths are inside basedir. Saves PFSS_fullSun_<label>_<time>.png
     and PFSS_AR<NOAA>_<label>_<time>.png in basedir.
@@ -620,7 +620,7 @@ def pfss_context_maps(sT, mission='SDO', instrument=None, wave=None, *, basedir=
             from noaa_region import find_NOAA_location
             from pfss_projection import ar_rooted_lines
         except ImportError as exc:
-            raise ImportError('The AR map needs Moving_structure_frames (noaa_region, pfss_projection) on the Python path.') from exc
+            raise ImportError('The AR map needs Dynamic_structure_tracking (noaa_region, pfss_projection) on the Python path.') from exc
         lon, lat, ar_time, _ = find_NOAA_location(NOAA_number, t.isot, str(root / SRS_folder), local_file=str(root / SRS_folder))
         sel = ar_rooted_lines(folder, lon, lat, ar_time, ar_half_lon, ar_half_lat, AR_seed_spacing_deg, AR_r_seed,
                               NOAA_number, bool(trace_longARrooted_loops), n_closed, n_AR_open,
